@@ -1,3 +1,5 @@
+// // Simple Calculator
+
 // import 'dart:io';
 
 // void main() {
@@ -17,6 +19,8 @@
 // }
 
 /* ******************************* */
+
+// //Difference
 
 // import 'dart:io';
 
@@ -40,6 +44,8 @@
 
 /* ******************************* */
 
+// // Area of a Circle
+
 // import 'dart:io';
 
 // void main() {
@@ -55,6 +61,9 @@
 
 /* **************************** */
 
+// // مش راضيه تظبط  معايا
+
+// // Summation from 1 to N
 // import 'dart:io';
 
 // void main() {
@@ -67,6 +76,8 @@
 // }
 
 /*  ************************** */
+
+// // Age in Days
 
 // import 'dart:io';
 
@@ -88,3 +99,27 @@
 // }
 
 /* **************************** */
+
+// // The last 2 digits
+
+// import 'dart:io';
+
+// void main() {
+//   stdout.write("Enter frist num A ");
+//   int A = int.parse(stdin.readLineSync().toString());
+
+//   stdout.write("Enter frist num B ");
+//   int B = int.parse(stdin.readLineSync().toString());
+
+//   stdout.write("Enter frist num C ");
+//   int C = int.parse(stdin.readLineSync().toString());
+
+//   stdout.write("Enter frist num D ");
+//   int D = int.parse(stdin.readLineSync().toString());
+
+//   int result = (A * B * C * D) % 100;
+
+//   print(result.toString().padLeft(2, '0'));
+// }
+
+/* ******************************* */
