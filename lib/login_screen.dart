@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:masar_app/home1.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -73,6 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 25),
                       child: TextField(
                         decoration: InputDecoration(
+                          icon: Icon(Icons.phone),
                           hintText: "رقم الهاتف",
                           border: InputBorder.none,
                         ),
@@ -95,6 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 25),
                       child: TextField(
                         decoration: InputDecoration(
+                          icon: Icon(Icons.key),
                           hintText: "كلمه المرور ",
 
                           border: InputBorder.none,
@@ -121,7 +124,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const Home1(),
+                          ),
+                        );
+                      },
                       child: Text(" تسجيل الدخول "),
                     ),
 
