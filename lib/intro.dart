@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:masar_app/login_screen.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+import 'package:masar_app/login_screen.dart';
+import 'package:masar_app/signin.dart';
+
+class Intro extends StatefulWidget {
+  const Intro({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<Intro> createState() => _IntroState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _IntroState extends State<Intro> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -81,7 +83,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
                     SizedBox(height: 15),
 
-                    ElevatedButton(onPressed: () {}, child: Text("انشاء حساب")),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const Signin(),
+                          ),
+                        );
+                      },
+                      child: Text("انشاء حساب"),
+                    ),
 
                     SizedBox(height: 10),
                   ],

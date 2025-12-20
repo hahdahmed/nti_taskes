@@ -1,5 +1,12 @@
+// import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:masar_app/home1.dart';
+import 'package:masar_app/firebase/auth_services.dart';
+// import 'package:masar_app/profile.dart';
+// import 'package:masar_app/otp.dart';
+import 'package:masar_app/profile.dart';
+
+final TextEditingController _usernameController = TextEditingController();
+final TextEditingController _passwordController = TextEditingController();
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -29,7 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
           Container(
             width: MediaQuery.of(context).size.width * 1,
-            height: MediaQuery.of(context).size.height * 0.63,
+            height: MediaQuery.of(context).size.height * 0.6,
 
             decoration: BoxDecoration(
               color: Color(0xff1380A5),
@@ -62,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
 
                 SizedBox(height: 10),
-
+                // الميل
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 25),
                   child: Container(
@@ -73,9 +80,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 25),
                       child: TextField(
+                        controller: _usernameController,
+                        keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
-                          icon: Icon(Icons.phone),
-                          hintText: "رقم الهاتف",
+                          icon: Icon(Icons.email),
+                          hintText: " الايميل",
                           border: InputBorder.none,
                         ),
                       ),
@@ -96,6 +105,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 25),
                       child: TextField(
+                        controller: _passwordController,
+                        obscureText: true,
                         decoration: InputDecoration(
                           icon: Icon(Icons.key),
                           hintText: "كلمه المرور ",
@@ -108,17 +119,40 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
 
                 SizedBox(height: 10),
-
-                // TextSpan(
-                //   text: "هل نسيت كلمه المرور ",
-                //   style: TextStyle(fontSize: 16, color: Colors.white),
-                // ),
                 Text(
                   " هل نسيت كلمه المرور ؟",
                   style: TextStyle(fontSize: 14, color: Colors.white),
                 ),
 
                 SizedBox(height: 10),
+
+                GestureDetector(
+                  onTap: () async {
+                    final email = _usernameController.text.trim();
+                    final password = _passwordController.text.trim();
+
+                    try {
+                      final UserCredential =
+                          await AuthServicesClass.loginUseingEmailAndPassword(
+                            email: email,
+                            password: password,
+                          );
+                      if (UserCredential.user != null) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const Profile(),
+                          ),
+                        );
+                      }
+                    } catch (e) {
+                      _showErrorDialog(
+                        context,
+                        e.toString().replaceAll("Exception: ", ""),
+                      );
+                    }
+                  },
+                ),
                 Row(
                   textDirection: TextDirection.rtl,
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -128,7 +162,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const Home1(),
+                            builder: (context) => const Profile(),
                           ),
                         );
                       },
@@ -184,6 +218,22 @@ class _LoginScreenState extends State<LoginScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.calendar_month),
             label: "month",
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showErrorDialog(BuildContext context, String message) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text("خطأ في تسجيل الدخول"),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("data"),
           ),
         ],
       ),
